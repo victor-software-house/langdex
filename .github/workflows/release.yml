@@ -27,7 +27,7 @@ jobs:
       id-token: write # crates.io trusted publishing, and every job requests it
     uses: victor-software-house/verctl/.github/workflows/release.yml@aded8acd8b17e378ea3462960906d07089b47c48 # v0.8.6-rc.1
     with:
-      mise-version: 2026.11.6
+      mise-version: 2026.11.15
       mise-env: ci
       # crates.io lists this file as the crate's trusted publisher, so the
       # publish needs no stored token.
