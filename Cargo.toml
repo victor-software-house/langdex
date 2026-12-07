@@ -16,7 +16,7 @@ rustdoc-args = ["--cap-lints", "warn"]
 
 [dev-dependencies]
 serde = { version = "1.0.229", features = ["derive"] }
-serde-saphyr = { package = "vsh-serde-saphyr", version = "=0.0.4", default-features = false, features = [
+serde-saphyr = { package = "vsh-serde-saphyr", version = "=0.0.6", default-features = false, features = [
   "deserialize",
 ] }
 
