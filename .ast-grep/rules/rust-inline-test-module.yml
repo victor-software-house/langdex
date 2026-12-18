@@ -9,6 +9,8 @@ note: >-
 ignores:
   - "src/table.rs"
   - "data/linguist/**"
+  - "tests/fixtures/**"
+  - "crates/*/tests/fixtures/**"
 rule:
   all:
     - kind: mod_item

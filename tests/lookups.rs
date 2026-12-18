@@ -16,9 +16,9 @@ fn names(languages: impl Iterator<Item = &'static Language>) -> Vec<&'static str
 
 #[test]
 fn names_of_markdown() {
-    for given in ["md", "markdown", "Markdown"] {
-        assert_eq!(name(by_name(given)), Some("Markdown"), "{given}");
-    }
+    assert_eq!(name(by_name("md")), Some("Markdown"));
+    assert_eq!(name(by_name("markdown")), Some("Markdown"));
+    assert_eq!(name(by_name("Markdown")), Some("Markdown"));
 }
 
 #[test]
