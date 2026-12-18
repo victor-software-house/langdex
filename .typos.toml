@@ -8,4 +8,10 @@ extend-ignore-re = ["\\[`[0-9a-f]{7,40}`\\]"]
 AGS = "AGS"
 
 [files]
-extend-exclude = ["*.lock", "src/table.rs", "data/linguist/**"]
+extend-exclude = [
+  "*.lock",
+  "tests/fixtures/**",
+  "crates/*/tests/fixtures/**",
+  "src/table.rs",
+  "data/linguist/**",
+]

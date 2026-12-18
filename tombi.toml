@@ -2,11 +2,17 @@
 toml-version = "v1.0.0"
 
 [files]
-exclude = ["target/**", "src/table.rs", "data/linguist/**"]
+exclude = [
+  "target/**",
+  "src/table.rs",
+  "data/linguist/**",
+  "tests/fixtures/**",
+  "crates/*/tests/fixtures/**",
+]
 
 [format.rules]
 indent-width = 2
-line-width = 80
+line-width = 100
 
 [lint.rules]
 dotted-keys-out-of-order = "error"

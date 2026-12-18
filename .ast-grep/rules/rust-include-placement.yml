@@ -15,6 +15,8 @@ ignores:
   - "**/examples/**"
   - "src/table.rs"
   - "data/linguist/**"
+  - "tests/fixtures/**"
+  - "crates/*/tests/fixtures/**"
 rule:
   all:
     - kind: macro_invocation

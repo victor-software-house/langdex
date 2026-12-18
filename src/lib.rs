@@ -166,11 +166,7 @@ pub fn by_extension(ext: &str) -> Option<&'static Language> {
 /// ```
 pub fn all_by_extension(ext: &str) -> impl Iterator<Item = &'static Language> + use<> {
     let lower = ext.to_lowercase();
-    let key = if lower.starts_with('.') {
-        lower
-    } else {
-        format!(".{lower}")
-    };
+    let key = if lower.starts_with('.') { lower } else { format!(".{lower}") };
     languages(find(&EXTENSIONS, &key).unwrap_or_default())
 }
 

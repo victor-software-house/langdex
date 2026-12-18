@@ -15,7 +15,7 @@ all-features = true
 rustdoc-args = ["--cap-lints", "warn"]
 
 [dev-dependencies]
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 serde-saphyr = { package = "vsh-serde-saphyr", version = "=0.0.4", default-features = false, features = [
   "deserialize",
 ] }
@@ -34,7 +34,9 @@ ambiguous_negative_literals = "deny"
 redundant_imports = "deny"
 redundant_lifetimes = "deny"
 trivial_numeric_casts = "deny"
+unused_import_braces = "deny"
 unused_lifetimes = "deny"
+unused_qualifications = "deny"
 
 [lints.rustdoc]
 broken_intra_doc_links = "deny"
@@ -96,6 +98,10 @@ if_then_some_else_none = "deny"
 option_if_let_else = "deny"
 # Pull shared statements out of if/else and match arms.
 branches_sharing_code = "deny"
+# Use Self inside impl blocks instead of repeating the concrete type name.
+use_self = "deny"
+# Fallible conversions belong in TryFrom, never panicking From impls.
+fallible_impl_from = "deny"
 # Catch clones whose source is unused and collections built only to iterate or count.
 redundant_clone = "deny"
 needless_collect = "deny"
@@ -131,6 +137,14 @@ print_stderr = "deny"
 # Duplicate versions come from transitive dependencies the crate does not
 # control; cargo-deny fails on them (`bans.multiple-versions`).
 multiple_crate_versions = "allow"
+
+# Compile insta and its diff engine with optimizations in debug tests so
+# snapshot diffs stay fast. Cargo ignores dependency profiles for consumers.
+[profile.dev.package.insta]
+opt-level = 3
+
+[profile.dev.package.similar]
+opt-level = 3
 
 # The smallest binary that keeps its speed. Against opt-level 3 with thin
 # link-time optimization (LTO), a ctl CLI came out 35% smaller and 4% slower.
